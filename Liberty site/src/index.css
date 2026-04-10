@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #042353;
+    color: #eae7e4;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #042353; }
+  ::-webkit-scrollbar-thumb { background: #eae7e4; border-radius: 4px; }
+
+  ::selection { background-color: #f26522; color: white; }
+}
+
+@layer components {
+  .hide-scroll {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .hide-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .glass-dark {
+    background: rgba(4, 35, 83, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .btn-stitch {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+  .btn-stitch::before {
+    content: '';
+    position: absolute;
+    top: 2px; left: 2px; right: 2px; bottom: 2px;
+    border: 1px dashed rgba(242, 101, 34, 0);
+    border-radius: inherit;
+    transition: all 0.4s ease;
+    pointer-events: none;
+  }
+  .btn-stitch:hover::before {
+    border-color: rgba(242, 101, 34, 1);
+    animation: dash 5s linear infinite reverse;
+  }
+  .btn-stitch:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+  }
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .modal-overlay {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+  .modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .modal-box {
+    transform: scale(0.95) translateY(20px);
+    transition: all 0.4s cubic-bezier(0.5, 0, 0, 1);
+  }
+  .modal-overlay.active .modal-box {
+    transform: scale(1) translateY(0);
+  }
+}
