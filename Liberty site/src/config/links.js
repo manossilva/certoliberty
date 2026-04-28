@@ -3,8 +3,8 @@
 // ============================================================
 
 export const LINKS = {
-  // Botão "Compre no Atacado" — número com código do país (ex: 5511999999999)
-  whatsapp: 'https://wa.me/79 9970-7773',
+  // Botão "Compre no Atacado" — número só com dígitos, com código do país
+  whatsapp: 'https://wa.me/557999707773',
 
   // Botão "Compre no TikTok"
   tiktok: '#',
@@ -15,6 +15,6 @@ export const LINKS = {
   // Botão "Compre na Shopee"
   shopee: 'https://shopee.com.br/libertybordados',
 
-  // Número usado nos botões de orçamento dentro do catálogo (só números)
-  whatsappCatalog: '79 9970-7773',
+  // Número usado nos botões de orçamento dentro do catálogo (só dígitos com código do país)
+  whatsappCatalog: '557999707773',
 }
